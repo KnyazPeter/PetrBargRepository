@@ -22,6 +22,6 @@ ERROR_AUTOPOLLING
 #define READ_STATUS_REGISTER (0x05)
 #define DEFAULT_TIMEOUT 5000
 
-MT25TL01G_Error_t Reset_Enable_cmd(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode);
+MT25TL01G_Error_t Reset_Enable_Memory_cmd(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode, uint32_t cmd);
 
 
