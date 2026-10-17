@@ -48,7 +48,11 @@
 QSPI_HandleTypeDef hqspi;
 
 /* USER CODE BEGIN PV */
-
+int a;
+int b;
+int c;
+int d;
+int e;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -128,11 +132,17 @@ Error_Handler();
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
+	a = Reset_Enable_Memory_cmd(&hqspi, MT25TL01G_QPI_MODE, RESET_ENABLE_CMD);
+	b = Reset_Enable_Memory_cmd(&hqspi, MT25TL01G_QPI_MODE, MEMORY_RESET_CMD);
+	c = Wait_Ready(&hqspi, MT25TL01G_QPI_MODE);
+	d = Reset_Enable_Memory_cmd(&hqspi, MT25TL01G_SPI_MODE, RESET_ENABLE_CMD);
+	e = Reset_Enable_Memory_cmd(&hqspi, MT25TL01G_SPI_MODE, MEMORY_RESET_CMD);
   while (1)
   {
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
+
   }
   /* USER CODE END 3 */
 }
@@ -209,7 +219,7 @@ static void MX_QUADSPI_Init(void)
   /* USER CODE END QUADSPI_Init 1 */
   /* QUADSPI parameter configuration*/
   hqspi.Instance = QUADSPI;
-  hqspi.Init.ClockPrescaler = 2;
+  hqspi.Init.ClockPrescaler = 6;
   hqspi.Init.FifoThreshold = 1;
   hqspi.Init.SampleShifting = QSPI_SAMPLE_SHIFTING_NONE;
   hqspi.Init.FlashSize = 1;
