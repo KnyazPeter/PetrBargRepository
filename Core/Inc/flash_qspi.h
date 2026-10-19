@@ -20,13 +20,20 @@ WRONG_CMD
 
 typedef struct
 {
-	uint32_t Reset_Enable_4;
-	uint32_t Memory_Reset_4;
-	uint32_t Wait_Ready_4;
-	uint32_t Reset_Enable_1;
-	uint32_t Memory_Reset_1;
-	uint32_t Wait_Ready_1;
-	uint32_t Enter_4_byte;
+	MT25TL01G_Error_t Reset_Enable_4;
+	MT25TL01G_Error_t Memory_Reset_4;
+	MT25TL01G_Error_t Wait_Ready_4;
+	MT25TL01G_Error_t Reset_Enable_1;
+	MT25TL01G_Error_t Memory_Reset_1;
+	MT25TL01G_Error_t Wait_Ready_1;
+	MT25TL01G_Error_t Enter_4_byte;
+	MT25TL01G_Error_t Read_Vol_Conf;
+	MT25TL01G_Error_t Write_Enable;
+	MT25TL01G_Error_t Write_Config;
+	MT25TL01G_Error_t Wait_Ready_Config;
+	MT25TL01G_Error_t Check_Config;
+	MT25TL01G_Error_t Enter_Quad;
+	MT25TL01G_Error_t Check_Quad;
 
 }QSPI_Init_Check;
 
@@ -40,8 +47,13 @@ typedef struct
 #define WRITE_ENABLE 0x06
 #define WRITE_DISABLE 0x04
 #define WRITE_VOLATILE_CONFIGURATION_REGISTER 0x81
+#define ENTER_QUAD_INPUT_OUTPUT_MODE 0x35
 
 MT25TL01G_Error_t Wait_Ready(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode);
 void QSPI_Init(QSPI_HandleTypeDef *qspi);
-MT25TL01G_Error_t EXIT_ENTER_4_BYTE_ADDRESS_MODE(QSPI_HandleTypeDef *qspi, uint32_t cmd);
-MT25TL01G_Error_t READ_VOL_CONFIG(QSPI_HandleTypeDef *qspi);
+MT25TL01G_Error_t EXIT_ENTER_4_BYTE_ADDRESS_MODE(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode, uint32_t cmd);
+MT25TL01G_Error_t READ_VOL_CONFIG(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode);
+MT25TL01G_Error_t Write_Enable(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode);
+MT25TL01G_Error_t WRITE_VOL_CONFIG(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode, uint16_t Data);
+MT25TL01G_Error_t CHECK_VOL_CONFIG(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode, uint16_t *Data);
+MT25TL01G_Error_t QSPI_FastRead(QSPI_HandleTypeDef *hqspi, MT25TL01G_Mode_t Mode, uint32_t Address, uint8_t* data_p, uint32_t data_size, uint32_t Timeout);
