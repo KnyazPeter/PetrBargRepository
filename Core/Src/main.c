@@ -132,22 +132,7 @@ Error_Handler();
 
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
-  QSPI_Init_Check init;
-  uint16_t rec = 0;
-  init.Reset_Enable_4 = Reset_Enable_Memory_cmd(&hqspi, MT25TL01G_QPI_MODE, RESET_ENABLE_CMD) ;
-  init.Memory_Reset_4 = Reset_Enable_Memory_cmd(&hqspi, MT25TL01G_QPI_MODE, MEMORY_RESET_CMD);
-  init.Wait_Ready_4 = Wait_Ready(&hqspi, MT25TL01G_QPI_MODE);
-  init.Reset_Enable_1 = Reset_Enable_Memory_cmd(&hqspi, MT25TL01G_SPI_MODE, RESET_ENABLE_CMD);
-  init.Memory_Reset_1 = Reset_Enable_Memory_cmd(&hqspi, MT25TL01G_SPI_MODE, MEMORY_RESET_CMD);
-  init.Wait_Ready_1 = Wait_Ready(&hqspi, MT25TL01G_SPI_MODE);
-  init.Enter_4_byte = EXIT_ENTER_4_BYTE_ADDRESS_MODE(&hqspi, MT25TL01G_SPI_MODE, ENTER_4_BYTE_ADDRESS_MODE);
-  init.Read_Vol_Conf = READ_VOL_CONFIG(&hqspi, MT25TL01G_SPI_MODE);
-  init.Write_Enable = Write_Enable(&hqspi, MT25TL01G_SPI_MODE);
-  init.Write_Config = WRITE_VOL_CONFIG(&hqspi, MT25TL01G_SPI_MODE, 0x8B8B);
-  init.Wait_Ready_Config = Wait_Ready(&hqspi, MT25TL01G_SPI_MODE);
-  init.Check_Config = CHECK_VOL_CONFIG(&hqspi, MT25TL01G_SPI_MODE, &rec);
-  init.Enter_Quad = Reset_Enable_Memory_cmd(&hqspi, MT25TL01G_SPI_MODE, ENTER_QUAD_INPUT_OUTPUT_MODE);
-  init.Check_Quad = CHECK_VOL_CONFIG(&hqspi, MT25TL01G_QPI_MODE, &rec);
+  MT25TL01G_Error_t init = QSPI_MT25QL512ABB_Init(&hqspi);
   while (1)
   {
     /* USER CODE END WHILE */

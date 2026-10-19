@@ -53,24 +53,25 @@ if (HAL_QSPI_AutoPolling(qspi, &command_send, &polling_check, DEFAULT_TIMEOUT) !
 	return NO_ERROR;
 }
 
-void QSPI_MT25QL512ABB_Init(QSPI_HandleTypeDef *qspi)
+MT25TL01G_Error_t QSPI_MT25QL512ABB_Init(QSPI_HandleTypeDef *qspi)
 {
 	  QSPI_Init_Check init;
 	  uint16_t rec = 0;
-	  init.Reset_Enable_4 = Reset_Enable_Memory_cmd(qspi, MT25TL01G_QPI_MODE, RESET_ENABLE_CMD);
-	  init.Memory_Reset_4 = Reset_Enable_Memory_cmd(qspi, MT25TL01G_QPI_MODE, MEMORY_RESET_CMD);
-	  init.Wait_Ready_4 = Wait_Ready(qspi, MT25TL01G_QPI_MODE);
-	  init.Reset_Enable_1 = Reset_Enable_Memory_cmd(qspi, MT25TL01G_SPI_MODE, RESET_ENABLE_CMD);
-	  init.Memory_Reset_1 = Reset_Enable_Memory_cmd(qspi, MT25TL01G_SPI_MODE, MEMORY_RESET_CMD);
-	  init.Wait_Ready_1 = Wait_Ready(qspi, MT25TL01G_SPI_MODE);
-	  init.Enter_4_byte = EXIT_ENTER_4_BYTE_ADDRESS_MODE(qspi, MT25TL01G_SPI_MODE, ENTER_4_BYTE_ADDRESS_MODE);
-	  init.Read_Vol_Conf = READ_VOL_CONFIG(qspi, MT25TL01G_SPI_MODE);
-	  init.Write_Enable = Write_Enable(qspi, MT25TL01G_SPI_MODE);
-	  init.Write_Config = WRITE_VOL_CONFIG(qspi, MT25TL01G_SPI_MODE, 0x8B8B);
-	  init.Wait_Ready_Config = Wait_Ready(qspi, MT25TL01G_SPI_MODE);
-	  init.Check_Config = CHECK_VOL_CONFIG(qspi, MT25TL01G_SPI_MODE, &rec);
-	  init.Enter_Quad = Reset_Enable_Memory_cmd(qspi, MT25TL01G_SPI_MODE, ENTER_QUAD_INPUT_OUTPUT_MODE);
-	  init.Check_Quad = CHECK_VOL_CONFIG(qspi, MT25TL01G_QPI_MODE, &rec);
+	  if ((init.Reset_Enable_4 = Reset_Enable_Memory_cmd(qspi, MT25TL01G_QPI_MODE, RESET_ENABLE_CMD))!=0) return init.Reset_Enable_4;
+	  else if ((init.Memory_Reset_4 = Reset_Enable_Memory_cmd(qspi, MT25TL01G_QPI_MODE, MEMORY_RESET_CMD))!=0) return init.Memory_Reset_4;
+	  else if ((init.Wait_Ready_4 = Wait_Ready(qspi, MT25TL01G_QPI_MODE))!=0) return init.Wait_Ready_4;
+	  else if ((init.Reset_Enable_1 = Reset_Enable_Memory_cmd(qspi, MT25TL01G_SPI_MODE, RESET_ENABLE_CMD))!=0) return init.Reset_Enable_1;
+	  else if ((init.Memory_Reset_1 = Reset_Enable_Memory_cmd(qspi, MT25TL01G_SPI_MODE, MEMORY_RESET_CMD))!=0) return init.Memory_Reset_1;
+	  else if ((init.Wait_Ready_1 = Wait_Ready(qspi, MT25TL01G_SPI_MODE))!=0) return init.Wait_Ready_1;
+	  else if ((init.Enter_4_byte = EXIT_ENTER_4_BYTE_ADDRESS_MODE(qspi, MT25TL01G_SPI_MODE, ENTER_4_BYTE_ADDRESS_MODE))!=0) return init.Enter_4_byte;
+	  else if ((init.Read_Vol_Conf = READ_VOL_CONFIG(qspi, MT25TL01G_SPI_MODE))!=0) return init.Read_Vol_Conf;
+	  else if ((init.Write_Enable = Write_Enable(qspi, MT25TL01G_SPI_MODE))!=0) return init.Write_Enable;
+	  else if ((init.Write_Config = WRITE_VOL_CONFIG(qspi, MT25TL01G_SPI_MODE, 0x8B8B))!=0) return init.Write_Config;
+	  else if (( init.Wait_Ready_Config = Wait_Ready(qspi, MT25TL01G_SPI_MODE))!=0) return init.Wait_Ready_Config;
+	  else if ((init.Check_Config = CHECK_VOL_CONFIG(qspi, MT25TL01G_SPI_MODE, &rec))!=0) return init.Check_Config;
+	  else if ((init.Enter_Quad = Reset_Enable_Memory_cmd(qspi, MT25TL01G_SPI_MODE, ENTER_QUAD_INPUT_OUTPUT_MODE))!=0) return init.Enter_Quad;
+	  else if ((init.Check_Quad = CHECK_VOL_CONFIG(qspi, MT25TL01G_QPI_MODE, &rec))!=0) return init.Check_Quad;
+	  else return NO_ERROR;
 
 }
 
