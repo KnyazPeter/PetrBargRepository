@@ -67,7 +67,7 @@ MT25TL01G_Error_t QSPI_MT25QL512ABB_Init(QSPI_HandleTypeDef *qspi)
 	  else if ((init.Read_Vol_Conf = READ_VOL_CONFIG(qspi, MT25TL01G_SPI_MODE))!=0) return init.Read_Vol_Conf;
 	  else if ((init.Write_Enable = Write_Enable(qspi, MT25TL01G_SPI_MODE))!=0) return init.Write_Enable;
 	  else if ((init.Write_Config = WRITE_VOL_CONFIG(qspi, MT25TL01G_SPI_MODE, 0x8B8B))!=0) return init.Write_Config;
-	  else if (( init.Wait_Ready_Config = Wait_Ready(qspi, MT25TL01G_SPI_MODE))!=0) return init.Wait_Ready_Config;
+	  else if ((init.Wait_Ready_Config = Wait_Ready(qspi, MT25TL01G_SPI_MODE))!=0) return init.Wait_Ready_Config;
 	  else if ((init.Check_Config = CHECK_VOL_CONFIG(qspi, MT25TL01G_SPI_MODE, &rec))!=0) return init.Check_Config;
 	  else if ((init.Enter_Quad = Reset_Enable_Memory_cmd(qspi, MT25TL01G_SPI_MODE, ENTER_QUAD_INPUT_OUTPUT_MODE))!=0) return init.Enter_Quad;
 	  else if ((init.Check_Quad = CHECK_VOL_CONFIG(qspi, MT25TL01G_QPI_MODE, &rec))!=0) return init.Check_Quad;
@@ -220,7 +220,25 @@ MT25TL01G_Error_t WRITE_VOL_CONFIG(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mo
 }
 
 
-MT25TL01G_Error_t QSPI_FastRead(QSPI_HandleTypeDef *hqspi, MT25TL01G_Mode_t Mode, uint32_t Address, uint8_t* data_p, uint32_t data_size, uint32_t Timeout)
+MT25TL01G_Error_t QSPI_FastRead(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode, uint32_t Address, uint8_t* data_p, uint32_t data_size, uint32_t Timeout)
 {
+	QSPI_CommandTypeDef command_send; /* Инициализия структуры отправки команд */
+	command_send.InstructionMode  = (Mode == MT25TL01G_QPI_MODE) ? QSPI_INSTRUCTION_4_LINES : QSPI_INSTRUCTION_1_LINE;
+	command_send.Instruction = DTR_QUAD_INPUT_OUTPUT_FAST_READ;
+	command_send.Address = Address;
+	command_send.AddressMode = QSPI_ADDRESS_4_LINES;
+	command_send.AddressSize = QSPI_ADDRESS_32_BITS; //  макс адрес 4х байтный
+	command_send.AlternateByteMode = QSPI_ALTERNATE_BYTES_NONE;
+	command_send.DataMode = QSPI_DATA_4_LINES;
+	command_send.DummyCycles = 8;
+	command_send.DdrMode = QSPI_DDR_MODE_DISABLE;
+	command_send.DdrHoldHalfCycle  = QSPI_DDR_HHC_ANALOG_DELAY;
+	command_send.SIOOMode = QSPI_SIOO_INST_EVERY_CMD;
+	command_send.NbData = data_size;
 
+	if ((HAL_QSPI_Command(qspi, &command_send, DEFAULT_TIMEOUT) == HAL_OK) )
+	{
+		HAL_QSPI_Receive(qspi, data_p, Timeout);
+	}
+	else return ERROR_CMD;
 }

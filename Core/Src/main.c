@@ -133,6 +133,8 @@ Error_Handler();
   /* Infinite loop */
   /* USER CODE BEGIN WHILE */
   MT25TL01G_Error_t init = QSPI_MT25QL512ABB_Init(&hqspi);
+  uint8_t dst[26];
+  MT25TL01G_Error_t read = QSPI_FastRead(&hqspi, MT25TL01G_QPI_MODE, 0x100000, &dst, 26, 7000);
   while (1)
   {
     /* USER CODE END WHILE */

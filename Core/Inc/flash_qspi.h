@@ -37,9 +37,9 @@ typedef struct
 
 }QSPI_Init_Check;
 
-#define RESET_ENABLE_CMD (0x66)
-#define MEMORY_RESET_CMD (0x99)
-#define READ_STATUS_REGISTER (0x05)
+#define RESET_ENABLE_CMD 0x66
+#define MEMORY_RESET_CMD 0x99
+#define READ_STATUS_REGISTER 0x05
 #define DEFAULT_TIMEOUT 5000
 #define ENTER_4_BYTE_ADDRESS_MODE 0xB7
 #define EXIT_4_BYTE_ADDRESS_MODE 0xE9
@@ -48,6 +48,7 @@ typedef struct
 #define WRITE_DISABLE 0x04
 #define WRITE_VOLATILE_CONFIGURATION_REGISTER 0x81
 #define ENTER_QUAD_INPUT_OUTPUT_MODE 0x35
+#define DTR_QUAD_INPUT_OUTPUT_FAST_READ 0xED
 
 MT25TL01G_Error_t Wait_Ready(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode);
 void QSPI_Init(QSPI_HandleTypeDef *qspi);
