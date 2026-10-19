@@ -18,6 +18,13 @@ ERROR_AUTOPOLLING,
 WRONG_CMD
 }MT25TL01G_Error_t; //тип данных для классификации кодов ошибки \
 
+typedef enum
+{
+	ERASE_4_KB = 0x20,
+	ERASE_32_KB = 0x52,
+	ERASE_SECTOR = 0xD8
+}MT25TL01G_Erase_t;
+
 typedef struct
 {
 	MT25TL01G_Error_t Reset_Enable_4;
@@ -49,6 +56,8 @@ typedef struct
 #define WRITE_VOLATILE_CONFIGURATION_REGISTER 0x81
 #define ENTER_QUAD_INPUT_OUTPUT_MODE 0x35
 #define DTR_QUAD_INPUT_OUTPUT_FAST_READ 0xED
+#define FOUR_BYTE_QUAD_INPUT_FAST_PROGRAM 0x34
+#define BULK_ERASE 0xC7
 
 MT25TL01G_Error_t Wait_Ready(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode);
 void QSPI_Init(QSPI_HandleTypeDef *qspi);
@@ -58,3 +67,5 @@ MT25TL01G_Error_t Write_Enable(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode);
 MT25TL01G_Error_t WRITE_VOL_CONFIG(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode, uint16_t Data);
 MT25TL01G_Error_t CHECK_VOL_CONFIG(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode, uint16_t *Data);
 MT25TL01G_Error_t QSPI_FastRead(QSPI_HandleTypeDef *hqspi, MT25TL01G_Mode_t Mode, uint32_t Address, uint8_t* data_p, uint32_t data_size, uint32_t Timeout);
+MT25TL01G_Error_t QSPI_WritePage(QSPI_HandleTypeDef *hqspi, uint32_t Address,  MT25TL01G_Mode_t Mode, uint8_t* data_p, uint32_t data_size, uint32_t Timeout);
+MT25TL01G_Error_t Sector_Erase(QSPI_HandleTypeDef *hqspi, MT25TL01G_Mode_t Mode ,uint32_t Address, MT25TL01G_Erase_t Size);

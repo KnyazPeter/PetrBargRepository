@@ -134,7 +134,17 @@ Error_Handler();
   /* USER CODE BEGIN WHILE */
   MT25TL01G_Error_t init = QSPI_MT25QL512ABB_Init(&hqspi);
   uint8_t dst[26];
-  MT25TL01G_Error_t read = QSPI_FastRead(&hqspi, MT25TL01G_QPI_MODE, 0x100000, &dst, 26, 7000);
+  uint8_t dst2[26];
+  uint8_t dst3[26];
+  uint8_t src[26];
+  uint8_t src2[26];
+  for (uint8_t i = 0; i<26; i++) src[i]=i+25;
+  for (uint8_t i = 0; i<26; i++) src2[i]=i;
+  MT25TL01G_Error_t read = QSPI_FastRead(&hqspi, MT25TL01G_QPI_MODE, 0x100000, &dst, 26, 5000);
+  MT25TL01G_Error_t erase = Sector_Erase(&hqspi, MT25TL01G_QPI_MODE, 0x100000, ERASE_4_KB);
+  MT25TL01G_Error_t read2 = QSPI_FastRead(&hqspi, MT25TL01G_QPI_MODE, 0x100000, &dst2, 26, 5000);
+  MT25TL01G_Error_t write = QSPI_WritePage(&hqspi, 0x100000, MT25TL01G_QPI_MODE, &src2, 10, 5000);
+  MT25TL01G_Error_t read3 = QSPI_FastRead(&hqspi, MT25TL01G_QPI_MODE, 0x100000, &dst3, 26, 5000);
   while (1)
   {
     /* USER CODE END WHILE */
