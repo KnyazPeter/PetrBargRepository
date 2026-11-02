@@ -68,4 +68,6 @@ MT25TL01G_Error_t WRITE_VOL_CONFIG(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mo
 MT25TL01G_Error_t CHECK_VOL_CONFIG(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode, uint16_t *Data);
 MT25TL01G_Error_t QSPI_FastRead(QSPI_HandleTypeDef *hqspi, MT25TL01G_Mode_t Mode, uint32_t Address, uint8_t* data_p, uint32_t data_size, uint32_t Timeout);
 MT25TL01G_Error_t QSPI_WritePage(QSPI_HandleTypeDef *hqspi, uint32_t Address,  MT25TL01G_Mode_t Mode, uint8_t* data_p, uint32_t data_size, uint32_t Timeout);
+MT25TL01G_Error_t QSPI_WritePages(QSPI_HandleTypeDef *hqspi, uint32_t Address,  MT25TL01G_Mode_t Mode, uint8_t* data_p, uint32_t data_size, uint32_t Timeout);
 MT25TL01G_Error_t Sector_Erase(QSPI_HandleTypeDef *hqspi, MT25TL01G_Mode_t Mode ,uint32_t Address, MT25TL01G_Erase_t Size);
+MT25TL01G_Error_t Full_Erase(QSPI_HandleTypeDef *qspi, MT25TL01G_Mode_t Mode);
