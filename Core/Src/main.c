@@ -154,7 +154,9 @@ Error_Handler();
   MT25TL01G_Error_t write = QSPI_WritePages(&hqspi, 0x100000, MT25TL01G_QPI_MODE, &src, 1024, 5000);
   MT25TL01G_Error_t read1 = QSPI_FastRead(&hqspi, MT25TL01G_QPI_MODE, 0x100000, &dst, 1024, 5000);
 
-
+  MT25TL01G_Error_t erase = Sector_Erase(&hqspi, MT25TL01G_QPI_MODE, 0x100000, ERASE_4_KB);
+  MT25TL01G_Error_t write = QSPI_WritePages(&hqspi, 0x100000, MT25TL01G_QPI_MODE, &src, 1024, 5000);
+  MT25TL01G_Error_t read1 = QSPI_FastRead(&hqspi, MT25TL01G_QPI_MODE, 0x100000, &dst, 1024, 5000);
   while (1)
   {
     /* USER CODE END WHILE */
