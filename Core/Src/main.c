@@ -65,7 +65,7 @@ static void MX_QUADSPI_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+uint32_t Hello_Petr_you_very_cool_man = 0; //hahaha
 /* USER CODE END 0 */
 
 /**
